@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kauan Massucatto | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #0a0e17;
+    color: #d1d5db;
+    min-height: 100vh;
+}
+
+.hero-bg {
+    background: linear-gradient(135deg, #0a0e17 0%, #111827 100%);
+}
+
+/* Navbar */
+nav {
+    background: rgba(10, 14, 23, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(55, 65, 81, 0.4);
+}
+
+nav a {
+    color: #9ca3af;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #a5f3fc;
+}
+
+/* Títulos */
+h1, h2, h3 {
+    color: #f1f5f9;
+    font-weight: 700;
+}
+
+.text-transparent {
+    background: linear-gradient(90deg, #6ee7b7, #67e8f9, #a5b4fc);
+    -webkit-background-clip: text;
+    background-clip: text;                  /* adicionado para eliminar o aviso */
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: gradientFlow 8s linear infinite;
+}
+@keyframes gradientFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Cards de projeto - glassmorphism suave */
+.project-card {
+    background: rgba(17, 24, 39, 0.65);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(75, 85, 99, 0.35);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.6);
+    transform: translateY(0) scale(1);
+}
+
+.project-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 25px 50px -12px rgba(16, 185, 129, 0.25),
+                0 0 0 1px rgba(16, 185, 129, 0.15) inset;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), 
+                                rgba(16, 185, 129, 0.12) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+/* Botões */
+button, a.bg-emerald-500 {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border: none;
+    color: white;
+    transition: all 0.35s ease;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25);
+}
+
+button:hover, a.bg-emerald-500:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+}
+
+/* Inputs e textarea */
+input, textarea {
+    background: rgba(31, 41, 55, 0.7);
+    border: 1px solid rgba(75, 85, 99, 0.5);
+    color: #e5e7eb;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #6ee7b7;
+    box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.15);
+    background: rgba(31, 41, 55, 0.9);
+}
+
+/* Seções */
+section {
+    background: #0f172a;
+}
+
+#contato {
+    background: #0a0e17;
+}
+
+/* Links e texto secundário */
+.text-slate-400, .text-slate-500 {
+    color: #9ca3af !important;
+}
+
+.text-emerald-400 {
+    color: #6ee7b7 !important;
+}
+
+.prose-invert p {
+    color: #cbd5e1;
+}
+
+/* Modal */
+#modal .bg-slate-900 {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(75, 85, 99, 0.3);
+    border-radius: 1.5rem;
+}
+
+/* Efeito ripple nos botões */
+.group:hover .bg-white\/20 {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-lg border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-emerald-400">massu.dev</div>
+            
+            <div class="hidden md:flex gap-8 text-sm font-medium">
+                <a href="#sobre" class="hover:text-emerald-400 transition">Sobre</a>
+                <a href="#projetos" class="hover:text-emerald-400 transition">Projetos</a>
+                <a href="#habilidades" class="hover:text-emerald-400 transition">Habilidades</a>
+                <a href="#contato" class="hover:text-emerald-400 transition">Contato</a>
+            </div>
+
+            <button id="mobile-menu-btn"
+                    class="md:hidden w-10 h-10 flex items-center justify-center text-2xl">
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg min-h-screen flex items-center pt-16">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="inline-flex items-center gap-2 bg-slate-800 text-emerald-400 text-xs font-medium px-4 py-2 rounded-full">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    DISPONÍVEL PARA ESTÁGIO
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold leading-tight">
+                    Olá, eu sou<br>
+                    <span id="nome-hero" class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400"> [Kauan Massucatto] </span>
+                </h1>
+                
+                <p class="text-2xl text-slate-400">
+                    Estudante de <span id="curso-hero" class="font-semibold text-emerald-300"><div [Engenharia de Software]></div></span><br>
+                    <span id="idade-hero" class="text-slate-500">[• 19 anos]</span>
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projetos" 
+                       class="bg-emerald-500 hover:bg-emerald-600 transition px-8 py-4 rounded-2xl font-semibold text-lg flex items-center gap-2">
+                        Ver meus projetos
+                        <span class="text-xl">↓</span>
+                    </a>
+                    <a href="#contato" 
+                       class="border border-slate-700 hover:border-emerald-400 transition px-8 py-4 rounded-2xl font-semibold text-lg">
+                        Falar comigo
+                    </a>
+                </div>
+                
+                <div class="pt-6 flex gap-6 text-sm">
+                    <div>
+                        <div class="text-emerald-400 font-medium">+2</div>
+                        <div class="text-slate-500">Projetos criados</div>
+                    </div>
+                    <div>
+                        <div class="text-emerald-400 font-medium">100%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foto / Avatar -->
+            <div class="flex justify-center md:justify-end">
+                <div class="relative">
+                    <div class="w-80 h-80 bg-gradient-to-br from-emerald-500 to-cyan-500 rounded-3xl rotate-6"></div>
+                    <img id="foto-perfil" 
+                         src="https://via.placeholder.com/400x400/1f2937/64748b?text=Sua+Foto+Aqui" 
+                         alt="Sua foto" 
+                         class="absolute top-4 left-4 w-80 h-80 object-cover rounded-3xl border-8 border-slate-950 shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="py-24 bg-slate-900">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-8 text-center">Sobre mim</h2>
+            <div class="prose prose-invert max-w-none text-lg text-slate-300">
+                <p class="mb-6">
+                    Olá! Meu nome é <span id="nome-sobre" class="font-semibold">[SEU NOME]</span>, tenho 
+                    <span id="idade-sobre" class="font-semibold">[SUA IDADE]</span> anos e estou cursando 
+                    <span id="curso-sobre" class="font-semibold text-emerald-300">[SEU CURSO]</span>.
+                </p>
+                <p>
+                    Apaixonado por programação, aprendi HTML, CSS e JavaScript criando projetos reais. 
+                    Adoro transformar ideias em aplicações funcionais e estou sempre buscando aprender mais. 
+                    Este portfólio é o meu currículo vivo — tudo que você precisa saber sobre mim está aqui!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="py-24 bg-slate-950">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-12 text-center">Meus Projetos</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Projeto 1: Jogo de Adivinhação -->
+                <div onclick="abrirModal(1)" 
+                     class="project-card bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="h-56 bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center">
+                        <span class="text-6xl">🎲</span>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-2">Jogo de Adivinhação</h3>
+                        <p class="text-slate-400 mb-4">Jogo interativo onde você tenta adivinhar um número aleatório entre 1 e 100. Com contador de tentativas, feedback visual e som divertido!</p>
+                        <div class="flex gap-2">
+                            <span class="text-xs bg-slate-800 px-3 py-1 rounded-full">HTML</span>
+                            <span class="text-xs bg-slate-800 px-3 py-1 rounded-full">CSS</span>
+                            <span class="text-xs bg-slate-800 px-3 py-1 rounded-full">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 2: Gerenciador de Tarefas -->
+                <div onclick="abrirModal(2)" 
+                     class="project-card bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="h-56 bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+                        <span class="text-6xl">✅</span>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-semibold mb-2">Gerenciador de Tarefas</h3>
+                        <p class="text-slate-400 mb-4">Aplicação completa com adicionar, editar, excluir e marcar tarefas como concluídas. Os dados ficam salvos no navegador (localStorage).</p>
+                        <div class="flex gap-2">
+                            <span class="text-xs bg-slate-800 px-3 py-1 rounded-full">HTML</span>
+                            <span class="text-xs bg-slate-800 px-3 py-1 rounded-full">CSS</span>
+                            <span class="text-xs bg-slate-800 px-3 py-1 rounded-full">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-sm text-slate-500">Clique nos cards para ver detalhes e demonstrações rápidas!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HABILIDADES -->
+<section id="habilidades" class="py-24 bg-slate-900">
+    <div class="max-w-5xl mx-auto px-6">
+        <h2 class="text-4xl font-bold mb-12 text-center">Habilidades</h2>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 justify-items-center">
+            
+            <!-- HTML5 + CSS3 -->
+            <div class="bg-slate-800 p-6 rounded-3xl text-center hover:bg-emerald-950/50 transition group w-44">
+                <div class="text-5xl mb-4">🌐</div>
+                <p class="font-medium">HTML5 + CSS3</p>
+            </div>
+            
+            <!-- JavaScript -->
+            <div class="bg-slate-800 p-6 rounded-3xl text-center hover:bg-emerald-950/50 transition group w-44">
+                <div class="text-5xl mb-4">⚡</div>
+                <p class="font-medium">JavaScript</p>
+            </div>
+            
+            <!-- Python -->
+            <div class="bg-slate-800 p-6 rounded-3xl text-center hover:bg-emerald-950/50 transition group w-44">
+                <div class="text-5xl mb-4">🐍</div>
+                <p class="font-medium">Python</p>
+            </div>
+            
+            <!-- SQL -->
+            <div class="bg-slate-800 p-6 rounded-3xl text-center hover:bg-emerald-950/50 transition group w-44">
+                <div class="text-5xl mb-4">🗄️</div>
+                <p class="font-medium">SQL</p>
+            </div>
+            
+            <!-- MySQL -->
+            <div class="bg-slate-800 p-6 rounded-3xl text-center hover:bg-emerald-950/50 transition group w-44">
+                <div class="text-5xl mb-4">🐬</div>
+                <p class="font-medium">MySQL</p>
+            </div>
+            
+            <!-- Git -->
+            <div class="bg-slate-800 p-6 rounded-3xl text-center hover:bg-emerald-950/50 transition group w-44">
+                <div class="text-5xl mb-4">📦</div>
+                <p class="font-medium">Git</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="py-24 bg-slate-950">
+        <div class="max-w-2xl mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-12 text-center">Vamos conversar?</h2>
+            <form id="contact-form" class="space-y-6">
+                <input type="text" placeholder="Seu nome" class="w-full bg-slate-900 border border-slate-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-emerald-400">
+                <input type="email" placeholder="Seu e-mail" class="w-full bg-slate-900 border border-slate-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-emerald-400">
+                <textarea placeholder="Sua mensagem..." rows="5" class="w-full bg-slate-900 border border-slate-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-emerald-400"></textarea>
+                <button type="submit" 
+                        class="w-full bg-emerald-500 hover:bg-emerald-600 py-5 rounded-2xl font-semibold text-lg transition">
+                    Enviar mensagem
+                </button>
+            </form>
+            
+            <div class="flex justify-center gap-8 mt-12 text-3xl">
+                <a href="#" class="hover:text-emerald-400">📧</a>
+                <a href="#" class="hover:text-emerald-400">🔗</a>
+                <a href="#" class="hover:text-emerald-400">🐙</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 py-8 text-center text-slate-500 text-sm">
+        Feito por Kauan Massucatto • 2026
+    </footer>
+
+    <!-- MODAL -->
+<div id="modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+    <div class="modal bg-slate-900 rounded-3xl max-w-lg w-full mx-4 overflow-hidden">
+        <div class="p-8" id="modal-content">
+            <!-- Conteúdo dinâmico via JS -->
+        </div>
+        <div class="border-t border-slate-800 p-4 flex justify-end">
+            <button id="close-modal-btn" 
+        class="px-8 py-3 bg-slate-800 hover:bg-slate-700 rounded-2xl text-sm font-medium">
+    Fechar
+</button>
+        </div>
+    </div>
+</div>
+
+    <script>
+        // Tailwind script já carregado via CDN
+
+        // Dados que você precisa trocar
+        const meuNome = "Kauan Massucatto";
+        const minhaIdade = "19";
+        const meuCurso = "Engenharia de Software";
+
+        // Atualiza todos os lugares
+        document.getElementById("nome-hero").textContent = meuNome;
+        document.getElementById("idade-hero").textContent = `• ${minhaIdade} anos`;
+        document.getElementById("curso-hero").textContent = meuCurso;
+        document.getElementById("nome-sobre").textContent = meuNome;
+        document.getElementById("idade-sobre").textContent = minhaIdade;
+        document.getElementById("curso-sobre").textContent = meuCurso;
+
+        // Menu mobile
+        const mobileBtn = document.getElementById("mobile-menu-btn");
+        mobileBtn.addEventListener("click", () => {
+            alert("Menu mobile em breve! (é só adicionar um dropdown simples se quiser)");
+        });
+
+        // Modal
+       function abrirModal(projeto) {
+    const modal = document.getElementById("modal");
+    const content = document.getElementById("modal-content");
+    
+    if (projeto === 1) {
+        content.innerHTML = `
+            <h3 class="text-3xl font-bold mb-4">🎲 Jogo de Adivinhação</h3>
+            <p class="text-slate-400 mb-6">Jogo interativo onde você tenta adivinhar um número aleatório entre 1 e 100. Com contador de tentativas, feedback visual e som divertido!</p>
+            <div class="bg-slate-950 p-6 rounded-2xl mb-6">
+                <p class="text-emerald-400 font-medium mb-2">Tecnologias usadas:</p>
+                <ul class="text-sm space-y-1 text-slate-400">
+                    <li>✅ HTML + Tailwind CSS</li>
+                    <li>✅ JavaScript puro</li>
+                    <li>✅ Manipulação do DOM</li>
+                </ul>
+            </div>
+            <a href="https://github.com/massucattokauan-oss/jogo-adivinhacao" 
+               target="_blank" rel="noopener noreferrer"
+               class="block text-center bg-violet-600 hover:bg-violet-700 py-4 rounded-2xl font-semibold transition">
+                Ver código no GitHub →
+            </a>
+        `;
+    } else if (projeto === 2) {
+        content.innerHTML = `
+            <h3 class="text-3xl font-bold mb-4">✅ Gerenciador de Tarefas</h3>
+            <p class="text-slate-400 mb-6">Aplicação completa com adicionar, editar, excluir e marcar tarefas como concluídas. Os dados ficam salvos no navegador (localStorage).</p>
+            <div class="bg-slate-950 p-6 rounded-2xl mb-6">
+                <p class="text-emerald-400 font-medium mb-2">Tecnologias usadas:</p>
+                <ul class="text-sm space-y-1 text-slate-400">
+                    <li>✅ HTML + Tailwind CSS</li>
+                    <li>✅ JavaScript + localStorage</li>
+                    <li>✅ Eventos e manipulação de arrays</li>
+                </ul>
+            </div>
+            <a href="https://github.com/massucattokauan-oss/gerenciador-de-tarefas" 
+               target="_blank" rel="noopener noreferrer"
+               class="block text-center bg-emerald-600 hover:bg-emerald-700 py-4 rounded-2xl font-semibold transition">
+                Ver código no GitHub →
+            </a>
+        `;
+    }
+    
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+}
+
+        // Formulário (simulado)
+       // Inicializa o EmailJS com sua Public Key
+emailjs.init("_LkocwaUw0S3NpQ1D");  // ← cole sua chave aqui
+
+document.getElementById("contact-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // Mostra loading (opcional, mas fica bonito)
+    const btn = this.querySelector("button[type='submit']");
+    const originalText = btn.textContent;
+    btn.textContent = "Enviando...";
+    btn.disabled = true;
+
+    emailjs.sendForm(
+        'service_5in1pah',     // ← cole o Service ID
+        'template_qjqxvdd',    // ← cole o Template ID
+        this                   // o formulário inteiro
+    )
+    .then(function() {
+        alert("✅ Mensagem enviada com sucesso! Obrigado pelo contato, responderei em breve.");
+        document.getElementById("contact-form").reset();
+        btn.textContent = originalText;
+        btn.disabled = false;
+    }, function(error) {
+        alert("❌ Ops, algo deu errado... Tente novamente ou me manda direto no e-mail!");
+        console.error ("Erro EmailJS:", error);
+        btn.textContent = originalText;
+        btn.disabled = false;
+    });
+});
+        ;
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute("href") !== "#") {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+// Fechar modal com botão
+const closeBtn = document.getElementById("close-modal-btn");
+if (closeBtn) {
+    closeBtn.addEventListener("click", fecharModal);
+}
+
+// Também permitir fechar clicando fora do modal (opcional, mas melhora UX)
+document.getElementById("modal").addEventListener("click", function(e) {
+    if (e.target === this) {  // só se clicar no fundo escuro
+        fecharModal();
+    }
+});
+
+// Função de fechar (já deve existir, mas confirme que está assim)
+function fecharModal() {
+    const modal = document.getElementById("modal");
+    if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+    }
+}
+        // Mensagem inicial
+        console.log("%c✅ Portfolio carregado! Troque os textos entre colchetes e coloque sua foto.", "color: #10b981; font-size: 14px");
+    </script>
+</body>
+</html>
